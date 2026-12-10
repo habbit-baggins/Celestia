@@ -5,5 +5,5 @@ Makefile text eol=lf
 *.sh text eol=lf
 
 # Windows-specific files
-*.rc text working-tree-encoding=UTF-16LE-BOM eol=crlf
+*.rc text eol=crlf
 *.iss text eol=crlf

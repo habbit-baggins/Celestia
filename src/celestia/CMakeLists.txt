@@ -105,6 +105,10 @@ set_target_properties(celestia PROPERTIES
   SOVERSION ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
   WINDOWS_EXPORT_ALL_SYMBOLS TRUE
 )
+# When building for Windows using e.g. MinGW gcc or clang, the above setting is not applied
+if(WIN32 AND NOT MSVC)
+  target_link_options(celestia PRIVATE "-Wl,-export-all-symbols")
+endif()
 
 if(ENABLE_SPICE)
   target_link_libraries(celestia CSPICE::CSPICE)
